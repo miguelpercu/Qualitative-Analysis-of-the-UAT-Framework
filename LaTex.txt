@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{siunitx}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{\textbf{Qualitative Analysis of the UAT Framework:}\\[0.2cm]
+\large Sensitivity of the Vacuum Energy Density to Model Parameters\\
+and Comparison with $\Lambda$CDM}
+
+\author{
+    Miguel \'Angel Percudani\\
+    \small Independent Researcher, Puan, Buenos Aires, Argentina\\
+    \small \texttt{miguel\_percudani@yahoo.com.ar}\\[0.2cm]
+    \small ORCID: 0009-0007-1748-3212
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a qualitative analysis of the UAT/UCP framework's prediction for the vacuum energy density $\Omega_\Lambda$ as a function of the matter density parameter $\Omega_m$ and the quantum braking factor $k_{\text{early}}$. Unlike $\Lambda$CDM, where $\Omega_\Lambda = 1 - \Omega_m - \Omega_r$, the UAT framework predicts $\Omega_\Lambda = 1 - k_{\text{early}}(\Omega_m + \Omega_r)$, introducing a dependence on the early-universe expansion rate. We explore the sensitivity of this prediction to variations in the input parameters and provide a summary of the fundamental constants of the UAT framework. This document makes no claim of new physics; it serves as a qualitative reference for future comparison with observational data from Euclid, Roman, and other Stage IV surveys.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+The UAT/UCP framework \cite{uat, ucp} modifies the standard $\Lambda$CDM expansion history through the introduction of a quantum braking factor $k_{\text{early}} = 0.967$. This factor reduces the effective density of matter and radiation in the early universe, shortening the sound horizon and resolving the Hubble tension while maintaining consistency with late-universe observations.
+
+A consequence of this modification is that the vacuum energy density is not simply $\Omega_\Lambda = 1 - \Omega_m - \Omega_r$, but rather:
+
+\begin{equation}
+    \boxed{\Omega_\Lambda^{\text{(UAT)}} = 1 - k_{\text{early}} (\Omega_m + \Omega_r)}
+    \label{eq:omega_L_uat}
+\end{equation}
+
+This document explores the qualitative behavior of Eq. (\ref{eq:omega_L_uat}) as a function of its input parameters.
+
+%=====================================================================
+\section{Sensitivity to the Matter Density $\Omega_m$}
+%=====================================================================
+
+Table \ref{tab:omega_m} shows the predicted $\Omega_\Lambda$ for various values of $\Omega_m$, with $k_{\text{early}} = 0.967$ and $\Omega_r = 9.24 \times 10^{-5}$ held fixed. For comparison, the $\Lambda$CDM value $\Omega_\Lambda = 1 - \Omega_m - \Omega_r$ is also shown.
+
+\begin{table}[H]
+    \centering
+    \caption{$\Omega_\Lambda$ as a function of $\Omega_m$. The difference $\Delta = \Omega_\Lambda^{\text{(UAT)}} - \Omega_\Lambda^{(\Lambda\text{CDM})}$ is shown in the last column.}
+    \label{tab:omega_m}
+    \begin{tabular}{c c c c}
+        \toprule
+        $\Omega_m$ & $\Omega_\Lambda^{\text{(UAT)}}$ & $\Omega_\Lambda^{(\Lambda\text{CDM})}$ & $\Delta$ \\
+        \midrule
+        0.250 & 0.7582 & 0.7499 & +0.0083 \\
+        0.280 & 0.7292 & 0.7199 & +0.0093 \\
+        0.300 & 0.7099 & 0.6999 & +0.0100 \\
+        0.315 & 0.6953 & 0.6849 & +0.0104 \\
+        0.330 & 0.6808 & 0.6699 & +0.0109 \\
+        0.350 & 0.6614 & 0.6499 & +0.0115 \\
+        0.380 & 0.6323 & 0.6199 & +0.0124 \\
+        0.400 & 0.6130 & 0.5999 & +0.0131 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The UAT prediction is systematically higher than $\Lambda$CDM by approximately 0.01. This is a direct consequence of $k_{\text{early}} < 1$: the quantum brake reduces the effective matter density, requiring a larger $\Omega_\Lambda$ to maintain spatial flatness.
+
+%=====================================================================
+\section{Sensitivity to the Quantum Braking Factor $k_{\text{early}}$}
+%=====================================================================
+
+Table \ref{tab:k_early} shows the predicted $\Omega_\Lambda$ for various values of $k_{\text{early}}$, with $\Omega_m = 0.315$ and $\Omega_r = 9.24 \times 10^{-5}$ held fixed.
+
+\begin{table}[H]
+    \centering
+    \caption{$\Omega_\Lambda$ as a function of $k_{\text{early}}$. The difference relative to the nominal value $k_{\text{early}} = 0.967$ is shown.}
+    \label{tab:k_early}
+    \begin{tabular}{c c c}
+        \toprule
+        $k_{\text{early}}$ & $\Omega_\Lambda^{\text{(UAT)}}$ & $\Delta$ vs.\ nominal \\
+        \midrule
+        0.950 & 0.7007 & +0.0054 \\
+        0.958 & 0.6982 & +0.0029 \\
+        0.963 & 0.6966 & +0.0013 \\
+        0.967 & 0.6953 & 0.0000 \\
+        0.970 & 0.6944 & -0.0009 \\
+        0.975 & 0.6928 & -0.0025 \\
+        0.980 & 0.6912 & -0.0041 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+A variation of $\pm 0.01$ in $k_{\text{early}}$ produces a shift of approximately $\mp 0.003$ in $\Omega_\Lambda$. The prediction is therefore relatively robust to small changes in the quantum braking factor.
+
+%=====================================================================
+\section{Fundamental Constants of the UAT Framework}
+%=====================================================================
+
+For reference, Table \ref{tab:constants} lists the fundamental constants of the UAT/UCP framework. All values are derived from the framework's internal consistency requirements and the 7\% thermal calibration margin \cite{seven_percent}. We emphasize that these constants are specific to the UAT/UCP framework and have not been independently measured by third-party experiments.
+
+\begin{table}[H]
+    \centering
+    \caption{Fundamental constants of the UAT/UCP framework.}
+    \label{tab:constants}
+    \begin{tabular}{l c l}
+        \toprule
+        \textbf{Constant} & \textbf{Value} & \textbf{Physical meaning} \\
+        \midrule
+        $\kappa_{\text{crit}}$ & $4.978$ & Ivancho limit — metric buffer saturation \\
+        $k_{\text{early}}$ & $0.967$ & Quantum brake — early-universe modification \\
+        $\varphi/2$ & $0.809017$ & Effective spectral dimension \\
+        $3/4$ & $0.750000$ & Half-phase thermodynamic offset \\
+        $R_{\text{geom}}$ & $0.279182$ & Force metric — 8-phasor residual at $43.515^\circ$ \\
+        $\varepsilon$ & $0.0330$ ($3.3\%$) & Causal overflow fraction per cycle \\
+        $\phi_*/\eta$ & $0.07$ ($7\%$) & Thermal calibration margin \\
+        $\kappa$ & $0.2791$ ns/mm & Causal friction coefficient \\
+        $\alpha_f$ & $0.046$ Hz/day & Inflationary drift rate \\
+        $f_{\text{base}}$ & $187.37$ Hz & Base operational frequency \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+The qualitative behavior of $\Omega_\Lambda^{\text{(UAT)}}$ is straightforward: it increases linearly as $\Omega_m$ decreases (Table \ref{tab:omega_m}) and decreases linearly as $k_{\text{early}}$ increases (Table \ref{tab:k_early}). Both trends are direct consequences of Eq. (\ref{eq:omega_L_uat}).
+
+The UAT prediction for $\Omega_\Lambda$ is systematically higher than the $\Lambda$CDM value by approximately $0.01$. This difference, while small, is potentially distinguishable with Stage IV surveys (Euclid, Roman, DESI-2) given their projected precision of $\sigma(\Omega_m) \sim 0.003$.
+
+We emphasize that this document is \textbf{qualitative}. It does not claim that the UAT prediction is correct or that $\Lambda$CDM is incorrect. It merely illustrates the internal consistency of the UAT framework and provides reference values for future comparison with observational data.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+We have presented a qualitative analysis of the UAT/UCP framework's prediction for the vacuum energy density. The framework contains a single free parameter ($\phi_*/\eta = 0.07$) from which all other constants are derived. The prediction $\Omega_\Lambda = 1 - k_{\text{early}}(\Omega_m + \Omega_r)$ is a direct consequence of the quantum brake and the requirement of spatial flatness.
+
+Future observational data from Stage IV surveys will determine whether the systematic offset of $\sim 0.01$ between UAT and $\Lambda$CDM is a feature of nature or an artifact of the model.
+
+%=====================================================================
+\begin{thebibliography}{99}
+%=====================================================================
+
+\bibitem{uat}
+M.~A.~Percudani, \textit{Universal Applied Time (UAT/UCP)}, Zenodo, 2024. DOI: \texttt{10.5281/zenodo.17729221}.
+
+\bibitem{ucp}
+M.~A.~Percudani, \textit{The Causal Coherence Constant $\kappa_{\text{crit}}$}, Zenodo, 2024. DOI: \texttt{10.5281/zenodo.17718670}.
+
+\bibitem{seven_percent}
+M.~A.~Percudani, \textit{On the Nature of the 7\% Thermal Calibration Margin}, Zenodo, 2025. DOI: \texttt{10.5281/zenodo.21211964}.
+
+\bibitem{three_depth}
+M.~A.~Percudani, \textit{On the Possible Influence of the Material Medium on Local Time}, Zenodo, 2025. DOI: \texttt{10.5281/zenodo.21197996}.
+
+\end{thebibliography}
+
+\vspace{0.3cm}
+\begin{center}
+\rule{0.5\textwidth}{0.5pt}\\[0.2cm]
+\textit{Qualitative Reference Document — \today}\\
+\textit{This document does not claim new physics.}\\
+\textit{It provides reference values for future comparison with observational data.}\\[0.2cm]
+\textbf{Document DOI:} To be assigned by Zenodo.
+\end{center}
+
+\end{document}

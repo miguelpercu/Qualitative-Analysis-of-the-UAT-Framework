@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+==================================================================
+DOCUMENTO CUALITATIVO: Ω_Λ(UAT) EN FUNCIÓN DE PARÁMETROS
+==================================================================
+Explora cómo varía la densidad de energía oscura predicha por UAT
+al modificar Ω_m y k_early. Genera tablas y gráficos para un
+documento cualitativo.
+==================================================================
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ==================================================================
+# CONSTANTES UAT
+# ==================================================================
+k_early_nominal = 0.967
+kappa_crit = 4.978
+omega_r = 9.24e-5  # Radiación (fijo)
+
+# ==================================================================
+# 1. VARIACIÓN DE Ω_Λ CON Ω_m (k_early FIJO)
+# ==================================================================
+print("=" * 70)
+print("  1. Ω_Λ(UAT) EN FUNCIÓN DE Ω_m (k_early = 0.967)")
+print("=" * 70)
+
+omega_m_range = np.linspace(0.25, 0.40, 16)
+print(f"  {'Ω_m':<10} {'Ω_Λ(UAT)':<12} {'Ω_Λ(ΛCDM)':<12} {'Δ':<10}")
+print(f"  {'-'*44}")
+
+for om in omega_m_range:
+    omega_L_uat = 1 - k_early_nominal * (om + omega_r)
+    omega_L_lcdm = 1 - om - omega_r
+    delta = omega_L_uat - omega_L_lcdm
+    print(f"  {om:<10.4f} {omega_L_uat:<12.6f} {omega_L_lcdm:<12.6f} {delta:<+10.6f}")
+
+# ==================================================================
+# 2. VARIACIÓN DE Ω_Λ CON k_early (Ω_m FIJO)
+# ==================================================================
+print(f"\n  {'='*70}")
+print(f"  2. Ω_Λ(UAT) EN FUNCIÓN DE k_early (Ω_m = 0.315)")
+print(f"  {'='*70}")
+
+omega_m_fijo = 0.315
+k_early_range = np.linspace(0.950, 0.980, 16)
+print(f"  {'k_early':<10} {'Ω_Λ(UAT)':<12} {'Δ vs 0.967':<12}")
+print(f"  {'-'*34}")
+
+for ke in k_early_range:
+    omega_L_uat = 1 - ke * (omega_m_fijo + omega_r)
+    delta = omega_L_uat - (1 - k_early_nominal * (omega_m_fijo + omega_r))
+    print(f"  {ke:<10.4f} {omega_L_uat:<12.6f} {delta:<+12.6f}")
+
+# ==================================================================
+# 3. TABLA DE CONSTANTES DEL MARCO UAT
+# ==================================================================
+print(f"\n  {'='*70}")
+print(f"  3. CONSTANTES DEL MARCO UAT")
+print(f"  {'='*70}")
+
+constantes = [
+    ("κ_crit (Ivancho limit)", "4.978", "Saturación del buffer métrico"),
+    ("k_early (quantum brake)", "0.967", "Freno cuántico en universo temprano"),
+    ("φ/2 (spectral dimension)", "0.809017", "Dimensión espectral efectiva"),
+    ("3/4 (thermal offset)", "0.750000", "Offset termodinámico de media fase"),
+    ("R_geom (force metric)", "0.279182", "Residuo fasorial a 43.515°"),
+    ("ε (causal overflow)", "0.0330 (3.3%)", "Fracción de fase no integrable"),
+    ("φ*/η (thermal margin)", "0.07 (7%)", "Margen de calibración térmica"),
+    ("κ (causal friction)", "0.2791 ns/mm", "Coeficiente de fricción causal"),
+    ("α_f (inflationary drift)", "0.046 Hz/día", "Deriva inflacionaria diaria"),
+    ("f_base (base frequency)", "187.37 Hz", "Frecuencia base operacional"),
+]
+
+for nombre, valor, desc in constantes:
+    print(f"  {nombre:<30} {valor:<15} {desc}")
+
+# ==================================================================
+# 4. GRÁFICOS
+# ==================================================================
+fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
+fig.suptitle('Ω_Λ(UAT) — Análisis Cualitativo de Sensibilidad', fontweight='bold', fontsize=13)
+
+# Panel 1: Ω_Λ vs Ω_m
+ax = axes[0]
+omega_L_uat_vals = 1 - k_early_nominal * (omega_m_range + omega_r)
+omega_L_lcdm_vals = 1 - omega_m_range - omega_r
+ax.plot(omega_m_range, omega_L_uat_vals, 'b-o', lw=2, markersize=6, label=f'UAT (k_early={k_early_nominal})')
+ax.plot(omega_m_range, omega_L_lcdm_vals, 'r--', lw=2, label='ΛCDM')
+ax.axvline(0.315, color='gray', linestyle=':', alpha=0.5, label='Planck 2018: Ω_m=0.315')
+ax.set_xlabel('Ω_m', fontsize=12)
+ax.set_ylabel('Ω_Λ', fontsize=12)
+ax.set_title('Ω_Λ vs Ω_m (k_early fijo)')
+ax.legend(fontsize=9)
+ax.grid(True, alpha=0.3)
+
+# Panel 2: Ω_Λ vs k_early
+ax = axes[1]
+omega_L_ke_vals = 1 - k_early_range * (omega_m_fijo + omega_r)
+ax.plot(k_early_range, omega_L_ke_vals, 'g-o', lw=2, markersize=6)
+ax.axvline(0.967, color='red', linestyle='--', alpha=0.7, label='k_early nominal = 0.967')
+ax.axhline(0.685, color='gray', linestyle=':', alpha=0.5, label='ΛCDM: Ω_Λ≈0.685')
+ax.set_xlabel('k_early', fontsize=12)
+ax.set_ylabel('Ω_Λ', fontsize=12)
+ax.set_title('Ω_Λ vs k_early (Ω_m=0.315)')
+ax.legend(fontsize=9)
+ax.grid(True, alpha=0.3)
+
+plt.tight_layout()
+plt.savefig('omega_L_sensibilidad.png', dpi=150)
+plt.show()
+
+print("\n" + "=" * 70)
+print("  DATOS GENERADOS — LISTOS PARA DOCUMENTO")
+print("=" * 70)
